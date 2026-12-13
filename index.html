@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Água Consciente — Guia do Edifício (ODS 6)</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --bg: #f0f9ff;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --success: #059669;
+      --warning: #d97706;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding: 16px; }
+    .container { max-width: 600px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff; padding: 24px 20px; border-radius: 16px; text-align: center;
+      margin-bottom: 16px; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.2);
+    }
+    header h1 { font-size: 1.5rem; margin-bottom: 6px; }
+    header p { font-size: 0.9rem; opacity: 0.92; }
+    .badge {
+      display: inline-block; background: rgba(255,255,255,0.2);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; margin-top: 10px;
+    }
+    .card {
+      background: var(--card); border-radius: 14px; padding: 20px;
+      margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    h2 { font-size: 1.15rem; color: var(--primary-dark); margin-bottom: 12px; }
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }
+    input {
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-size: 1rem;
+    }
+    button {
+      width: 100%; background: var(--primary); color: #fff; border: none;
+      padding: 12px; border-radius: 8px; font-size: 1rem; font-weight: 600;
+      cursor: pointer; margin-top: 6px;
+    }
+    button:hover { background: var(--primary-dark); }
+    .resultado {
+      display: none; margin-top: 16px; padding: 14px; border-radius: 10px;
+      background: #e0f2fe; border-left: 4px solid var(--primary);
+    }
+    .resultado strong { font-size: 1.2rem; display: block; margin-bottom: 4px; }
+    ul.checklist { list-style: none; }
+    ul.checklist li {
+      padding: 8px 0; border-bottom: 1px solid #f1f5f9;
+      display: flex; align-items: flex-start; gap: 10px; font-size: 0.92rem;
+    }
+    ul.checklist li:last-child { border-bottom: none; }
+    input[type="checkbox"] { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--primary); }
+    .tip {
+      background: #f8fafc; padding: 10px 12px; border-radius: 8px;
+      margin-bottom: 8px; font-size: 0.9rem; border-left: 3px solid var(--success);
+    }
+    footer { text-align: center; font-size: 0.8rem; color: var(--muted); padding: 12px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>💧 Água Consciente no Prédio</h1>
+      <p>Guia Digital Interativo de Uso Eficiente da Água para Apartamentos</p>
+      <span class="badge">Agenda 2030 ONU • ODS 6 (Meta 6.4)</span>
+    </header>
+
+    <section class="card">
+      <h2>🧮 Calculadora Rápida de Consumo Diário</h2>
+      <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 12px;">
+        Estime quanto seu apartamento consome por dia com base nos hábitos da casa (referência ONU: 110 litros/pessoa/dia).
+      </p>
+      <div class="form-group">
+        <label for="moradores">Quantos moradores no apartamento?</label>
+        <input type="number" id="moradores" min="1" value="2" />
+      </div>
+      <div class="form-group">
+        <label for="banho">Tempo médio de banho por pessoa (minutos/dia):</label>
+        <input type="number" id="banho" min="1" value="10" />
+      </div>
+      <div class="form-group">
+        <label for="descargas">Acionamentos de descarga por dia (total do apto):</label>
+        <input type="number" id="descargas" min="1" value="8" />
+      </div>
+      <button onclick="calcularConsumo()">Calcular Consumo Estimado</button>
+
+      <div id="resultado" class="resultado"></div>
+    </section>
+
+    <section class="card">
+      <h2>🔍 Checklist: Como Detectar Vazamentos no Apto</h2>
+      <ul class="checklist">
+        <li><input type="checkbox" /> <span><strong>Teste do vaso sanitário:</strong> Jogue borra de café ou corante na água do vaso sem dar descarga; se a água ficar turva após 15 min, há vazamento na válvula.</span></li>
+        <li><input type="checkbox" /> <span><strong>Teste do hidrômetro:</strong> Feche todas as torneiras e desligue máquinas; se o ponteiro menor do relógio continuar girando, há vazamento interno.</span></li>
+        <li><input type="checkbox" /> <span><strong>Torneiras e registros:</strong> Verifique se há gotejamento lento na pia da cozinha, tanque ou chuveiro (uma gota por segundo desperdiça ~30 litros/dia).</span></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🌱 Dicas Práticas para Apartamentos</h2>
+      <div class="tip"><strong>Banho de 5 minutos:</strong> Reduzir o banho de 15 para 5 minutos economiza cerca de 90 litros de água por banho.</div>
+      <div class="tip"><strong>Máquina de lavar cheia:</strong> Acione a lavadora apenas na capacidade máxima e reaproveite a água do enxágue para lavar o piso da varanda ou área de serviço.</div>
+      <div class="tip"><strong>Escovar os dentes e louça:</strong> Manter a torneira fechada ao ensaboar a louça ou escovar os dentes economiza até 12 litros por minuto.</div>
+    </section>
+
+    <footer>
+      Projeto de Extensão Universitária (TI) • Sustentabilidade &amp; Comunidade<br />
+      Alinhado ao ODS 6 — Água Potável e Saneamento (ONU)
+    </footer>
+  </div>
+
+  <script>
+    function calcularConsumo() {
+      const moradores = parseInt(document.getElementById('moradores').value) || 1;
+      const banhoMin = parseInt(document.getElementById('banho').value) || 0;
+      const descargas = parseInt(document.getElementById('descargas').value) || 0;
+
+      // Médias técnicas aproximadas: ~9L/min no chuveiro, ~6L por descarga, ~35L/pessoa em pia/cozinha/limpeza
+      const gastoBanho = moradores * banhoMin * 9;
+      const gastoDescarga = descargas * 6;
+      const gastoOutros = moradores * 35;
+
+      const totalDia = gastoBanho + gastoDescarga + gastoOutros;
+      const totalMes = (totalDia * 30) / 1000; // em m³
+      const metaOnu = moradores * 110;
+
+      const box = document.getElementById('resultado');
+      box.style.display = 'block';
+
+      if (totalDia <= metaOnu) {
+        box.style.background = '#d1fae5';
+        box.style.borderLeftColor = '#059669';
+        box.innerHTML = `
+          <strong>✅ Consumo estimado: ${totalDia} litros/dia (~${totalMes.toFixed(1)} m³/mês)</strong>
+          <span>Parabéns! Seu consumo está dentro da meta sustentável recomendada pela ONU (${metaOnu} L/dia para ${moradores} morador(es)).</span>
+        `;
+      } else {
+        const excesso = totalDia - metaOnu;
+        box.style.background = '#fef3c7';
+        box.style.borderLeftColor = '#d97706';
+        box.innerHTML = `
+          <strong>⚠️ Consumo estimado: ${totalDia} litros/dia (~${totalMes.toFixed(1)} m³/mês)</strong>
+          <span>Você está cerca de <strong>${excesso} litros/dia</strong> acima da referência sustentável (${metaOnu} L/dia). Reduzir 3 minutos no banho já gera grande economia!</span>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>
